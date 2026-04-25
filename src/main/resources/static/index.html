@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Auth App</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f5f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Card */
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            width: 320px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Heading */
+        h2 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        /* Inputs */
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        /* Buttons */
+        button {
+            width: 95%;
+            padding: 10px;
+            margin-top: 8px;
+            border: none;
+            background: #5a67d8;
+            color: white;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #434190;
+        }
+
+        /* Secondary button */
+        .secondary {
+            background: #aaa;
+        }
+
+        .secondary:hover {
+            background: #888;
+        }
+
+        /* Hide */
+        .hidden {
+            display: none;
+        }
+
+        /* Result */
+        #result {
+            margin-top: 12px;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HOME -->
+    <div id="home">
+        <h2>Welcome</h2>
+        <button onclick="showSignup()">Signup</button>
+        <button onclick="showLogin()">Login</button>
+    </div>
+
+    <!-- SIGNUP -->
+    <div id="signupBox" class="hidden">
+        <h2>Create Account</h2>
+        <input id="name" placeholder="Name">
+        <input id="email" placeholder="Email">
+        <input id="password" placeholder="Password">
+        <button onclick="signup()">Signup</button>
+        <button class="secondary" onclick="goBack()">Back</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="loginBox" class="hidden">
+        <h2>Login</h2>
+        <input id="lemail" placeholder="Email">
+        <input id="lpassword" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <button class="secondary" onclick="goBack()">Back</button>
+    </div>
+
+    <p id="result"></p>
+
+</div>
+
+<script>
+    function showSignup() {
+        home.style.display = "none";
+        signupBox.style.display = "block";
+    }
+
+    function showLogin() {
+        home.style.display = "none";
+        loginBox.style.display = "block";
+    }
+
+    function goBack() {
+        home.style.display = "block";
+        signupBox.style.display = "none";
+        loginBox.style.display = "none";
+        result.innerText = "";
+    }
+
+    function signup() {
+        fetch("/auth/signup", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                name: name.value,
+                email: email.value,
+                password: password.value
+            })
+        })
+        .then(() => result.innerText = "Signup Success ✅");
+    }
+
+    function login() {
+        fetch("/auth/login", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                email: lemail.value,
+                password: lpassword.value
+            })
+        })
+        .then(res => res.json())
+        .then(() => result.innerText = "Login Success ✅");
+    }
+</script>
+
+</body>
+</html>
